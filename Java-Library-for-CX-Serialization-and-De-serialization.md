@@ -17,6 +17,10 @@ An Aspect Element is a single element of an Aspect. For example, a Edge Aspect E
 Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 
 
+## A note about the order of Aspect Fragments
+
+It is important to keep in mind that Aspect Fragments **can appear in any order**, and that Aspect Fragments can be broken up into smaller Aspect Fragment and intermixed with Aspect Fragments of a different type (e.g “node 3, node 1, edge 2, node 2, edge 1, …”). 
+
 ## Writing of Aspect Fragments to an OutputStream
 
 Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
