@@ -14,7 +14,7 @@ An Aspect Element is a single element of an Aspect. For example, a Edge Aspect E
 
 ## A note about the order of Aspect Fragments
 
-It is important to keep in mind that Aspect Fragments **can appear in any order**, and that Aspect Fragments can be broken up into smaller Aspect Fragment and intermixed with Aspect Fragments of a different type (e.g “node 3, node 1, edge 2, node 2, edge 1, …”). 
+It is important to keep in mind that Aspect Fragments **can appear in any order**, and that Aspect Fragments can be broken up into smaller Aspect Fragments and can intermixed with Aspect Fragments of different types (e.g [node 3, node 1], [edge 2], [node 2], [edge 1], …”). 
 
 
 ## Representation of Aspects Elements in Java
