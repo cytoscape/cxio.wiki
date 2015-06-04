@@ -2,7 +2,7 @@
 
 ### Aspect
 
-An Aspect is the set of all Aspect Elements found in a CX stream.
+An Aspect is the set of all Aspect Elements of the same type found in a CX stream.
 
 ### Aspect Fragment
 
@@ -39,3 +39,23 @@ FragmentWriters are currently used like this:
     jw.end();
 
     System.out.println(out.toString());
+
+
+## Reading of Aspect Fragments from an InputStream
+
+Each Aspect Element has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate Aspect Elements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
+
+Currently, Aspects can be read like this:
+
+Set<AspectHandler> handlers = AspectManager.createInstance().getAvailableAspectHandlers();
+
+CxParser p = CxParser.createInstance(cx_input, handlers);
+// "cx_input" could be a URL, String, File, or InputStream 
+
+while (p.hasNext()) {
+    List<Aspect> aspects = p.getNext();
+    if (!aspects.isEmpty()) {
+        String aspect_name = aspects.get(0).getAspectName();
+        // Do something with "aspects"
+    }
+}
