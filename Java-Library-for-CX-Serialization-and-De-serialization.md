@@ -35,10 +35,10 @@ FragmentWriters are currently used like this:
     OutputStream out = new ByteArrayOutputStream();
     JsonWriter jw = JsonWriter.createInstance(out);
 
-    EdgesFragmentWriter eaw = EdgesFragmentWriter.createInstance(jw);
+    EdgesFragmentWriter efw = EdgesFragmentWriter.createInstance(jw);
 
     jw.start();
-    eaw.write(edges);
+    efw.write(edges);
     // “write” of other aspect fragment writers would be called here...
     jw.end();
 
