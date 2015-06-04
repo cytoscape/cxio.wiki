@@ -19,7 +19,7 @@ Each Aspect Element (such as a single node, edge, node attributes) is represente
 
 ## Writing of Aspect Fragments to an OutputStream
 
-Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentWriter.java) interface, which enforces a `write(final List<AspectElement> elements)` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
+Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
 
 FragmentWriters are currently used like this:
 
@@ -43,19 +43,23 @@ FragmentWriters are currently used like this:
 
 ## Reading of Aspect Fragments from an InputStream
 
-Each Aspect Element has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate Aspect Elements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
+Each AspectElement has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate AspectElements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
 
 Currently, Aspects can be read like this:
 
-Set<AspectHandler> handlers = AspectManager.createInstance().getAvailableAspectHandlers();
+    Set<AspectFragmentReader> handlers = AspectFragmentReaderManager.createInstance().getAvailableAspectReaders();
 
-CxParser p = CxParser.createInstance(cx_input, handlers);
-// "cx_input" could be a URL, String, File, or InputStream 
+    CxParser p = CxParser.createInstance(out.toString(), handlers);
+    // Using the "out" OutputStream from the example above as input,
+    // but input could be a URL, String, File, or InputStream. 
 
-while (p.hasNext()) {
-    List<Aspect> aspects = p.getNext();
-    if (!aspects.isEmpty()) {
-        String aspect_name = aspects.get(0).getAspectName();
-        // Do something with "aspects"
+    while (p.hasNext()) {
+        List<AspectElement> elements = p.getNext();
+        if (!elements.isEmpty()) {
+            String aspect_name = elements.get(0).getAspectName();
+            // Do something with "elements":
+            for (AspectElement element : elements) {
+                System.out.println(element.toString());
+            }
+        }
     }
-}
