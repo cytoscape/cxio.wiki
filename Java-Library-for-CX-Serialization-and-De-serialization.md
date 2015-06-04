@@ -67,3 +67,7 @@ Currently, Aspects can be read like this:
             }
         }
     }
+
+## A more complete example
+
+A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/Examples.java)
