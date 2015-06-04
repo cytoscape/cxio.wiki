@@ -21,21 +21,22 @@ Each Aspect Element (such as a single node, edge, node attributes) is represente
 
 Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentWriter.java) interface, which enforces a `write(final List<AspectElement> elements)` method. AspectWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
 
-Individual AspectWriters are currently used like this:
+FragmentWriters are currently used like this:
 
-// Creating two EdgeAspect elements as example:
-List<Aspect> edges = new ArrayList<Aspect>();
-edges.add(new EdgeAspect("0", "f0", "t0"));
-edges.add(new EdgeAspect("1", "f1", "t1"));
+    // Creating two EdgeAspect elements as example:
+    List<AspectElement> edges = new ArrayList<AspectElement>();
+    edges.add(new EdgeAspect("0", "f0", "t0"));
+    edges.add(new EdgeAspect("1", "f1", "t1"));
 
-OutputStream out = new ByteArrayOutputStream();
-JsonWriter jw = JsonWriter.createInstance(out);
+    OutputStream out = new ByteArrayOutputStream();
+    JsonWriter jw = JsonWriter.createInstance(out);
 
-EdgesAspectWriter eaw = EdgesAspectWriter.createInstance(jw);
+    EdgesAspectWriter eaw = EdgesAspectWriter.createInstance(jw);
 
-jw.start();
-eaw.write(edges);
-// “write” of other aspect writers would be called here...
-jw.end();
+    jw.start();
+    eaw.write(edges);
+    // “write” of other aspect writers would be called here...
+    jw.end();
 
-System.out.println(out.toString());
+    System.out.println(out.toString());
+
