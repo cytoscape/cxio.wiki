@@ -12,14 +12,14 @@ An Aspect Fragment is a subset of all Aspect Elements found in an Aspect.
 
 An Aspect Element is a single element of an Aspect. For example, a Edge Aspect Element is an Aspect Element with three data fields: id, source, and target.
 
-## Representation of Aspects Elements
-
-Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
-
-
 ## A note about the order of Aspect Fragments
 
 It is important to keep in mind that Aspect Fragments **can appear in any order**, and that Aspect Fragments can be broken up into smaller Aspect Fragment and intermixed with Aspect Fragments of a different type (e.g “node 3, node 1, edge 2, node 2, edge 1, …”). 
+
+
+## Representation of Aspects Elements in Java
+
+Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 
 ## Writing of Aspect Fragments to an OutputStream
 
