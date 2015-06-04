@@ -14,4 +14,4 @@ An Aspect Element is a single element of an Aspect. For example, a Edge Aspect E
 
 # Representation of Aspects Elements
 
-Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the AspectElement interface (which currently only enforces one method: String getAspectName()). 
+Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the AspectElement interface (which currently only enforces one method: `String getAspectName()`). 
