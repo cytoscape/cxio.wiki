@@ -51,9 +51,9 @@ Each AspectElement has a corresponding AspectFragmentReader which is responsible
 
 Currently, Aspects can be read like this:
 
-    Set<AspectFragmentReader> handlers = AspectFragmentReaderManager.createInstance().getAvailableAspectReaders();
+    Set<AspectFragmentReader> readers = AspectFragmentReaderManager.createInstance().getAvailableAspectFragmentReaders();
 
-    CxParser p = CxParser.createInstance(out.toString(), handlers);
+    CxParser p = CxParser.createInstance(out.toString(), readers);
     // Using the "out" OutputStream from the example above as input,
     // but input could be a URL, String, File, or InputStream. 
 
