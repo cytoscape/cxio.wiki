@@ -6,7 +6,7 @@ An Aspect is the set of all Aspect Elements of the same type found in a CX strea
 
 ### Aspect Fragment
 
-An Aspect Fragment is a subset of all Aspect Elements found in an Aspect.
+An Aspect Fragment is a subset of the Aspect Elements found in an Aspect.
 
 ### Aspect Element
 
