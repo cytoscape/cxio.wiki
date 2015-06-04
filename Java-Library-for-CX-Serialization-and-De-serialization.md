@@ -1,23 +1,23 @@
-# Definitions
+## Definitions
 
-## Aspect
+### Aspect
 
 An Aspect is the set of all Aspect Elements found in a CX stream.
 
-## Aspect Fragment
+### Aspect Fragment
 
 An Aspect Fragment is a subset of all Aspect Elements found in an Aspect.
 
-## Aspect Element
+### Aspect Element
 
 An Aspect Element is a single element of an Aspect. For example, a Edge Aspect Element is an Aspect Element with three data fields: id, source, and target.
 
-# Representation of Aspects Elements
+## Representation of Aspects Elements
 
 Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 
 
-# Writing of Aspect Fragments to an OutputStream
+## Writing of Aspect Fragments to an OutputStream
 
 Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectFragmentWriter.java) interface, which enforces a `write(final List<AspectElement> elements)` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
 
