@@ -27,20 +27,27 @@ Each AspectElement class has its corresponding FragmentWriter class (e.g. [Edges
 
 FragmentWriters are currently used like this:
 
-    // Creating two EdgesElements elements as example:
-    List<AspectElement> edges = new ArrayList<AspectElement>();
-    edges.add(new EdgesElement("0", "f0", "t0"));
-    edges.add(new EdgesElement("1", "f1", "t1"));
+    // Creating two EdgesElements and three NodesElements elements as example:
+    List<AspectElement> edges_elements = new ArrayList<AspectElement>();
+    edges_elements.add(new EdgesElement("edge0", "node0", "node1"));
+    edges_elements.add(new EdgesElement("edge1", "node0", "node2"));
+
+    List<AspectElement> nodes_elements = new ArrayList<AspectElement>();
+    nodes_elements.add(new NodesElement("node0"));
+    nodes_elements.add(new NodesElement("node1"));
+    nodes_elements.add(new NodesElement("node2"));
 
     OutputStream out = new ByteArrayOutputStream();
-    JsonWriter jw = JsonWriter.createInstance(out);
+    CxWriter w = CxWriter.createInstance(out);
 
-    EdgesFragmentWriter efw = EdgesFragmentWriter.createInstance();
+    w.addAspectFragmentWriter( EdgesFragmentWriter.createInstance() );
+    w.addAspectFragmentWriter( NodesFragmentWriter.createInstance() );
+    // other FragmentWriters would be added here.
 
-    jw.start();
-    efw.write(edges, jw);
-    // “write” of other aspect fragment writers would be called here...
-    jw.end();
+    w.start();
+    w.write(edges_elements);
+    w.write(nodes_elements);
+    w.end();
 
     System.out.println(out.toString());
 
