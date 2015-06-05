@@ -14,10 +14,9 @@ An Aspect Element is a single element of an Aspect. For example, a Edge Aspect E
 
 ## A note about the order of Aspect Fragments
 
-It is important to keep in mind that Aspect Fragments **can appear in any order**, and that Aspect Fragments can be broken up into smaller Aspect Fragments and can intermixed with Aspect Fragments of different types (e.g [node 3, node 1], [edge 2], [node 2], [edge 1], …”). 
+It is important to note that an Aspect can be represented by a collection of Aspect Fragments, where each Aspect Fragment contains a collection of Aspect Elements. Put together, all Aspect Elements in all Aspect Fragments comprise the Aspect. There is no ordering of Aspect Elements within an Aspect Fragment, or of Aspect Fragments within an CX stream. In fact, Aspect Fragments corresponding to different Aspects can be interleaved in a CX stream (e.g., [node 3, node 1], [edge 2], [node 2], [edge 1], …). 
 
-
-## Representation of Aspects Elements in Java
+## Representation of Aspect Elements in Java
 
 Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 
