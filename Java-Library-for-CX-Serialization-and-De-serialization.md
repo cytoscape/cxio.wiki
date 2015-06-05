@@ -124,7 +124,6 @@ Example in how to serialize a Cytoscape network to a CX formatted Json stream:
             // Printing the resting CX Json stream to the screen:
             System.out.println( out.toString() );
         }
-
     }
 
 
