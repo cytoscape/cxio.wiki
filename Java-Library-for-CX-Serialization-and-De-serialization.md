@@ -86,6 +86,10 @@ See: https://github.com/cmzmasek/cx-impl
 
 The cxio Java library for CX serialization and de-serialization is being integrated into Cytoscape as a bundle named "[cx-impl](https://github.com/cmzmasek/cx-impl)".
 
+The two import classes for using the cxio library from within cytscape are:
+* [CxNetworkWriterFactory](https://github.com/cmzmasek/cx-impl/blob/master/cx-impl/src/main/java/org/cytoscape/io/internal/cxio/CxNetworkWriterFactory.java)
+* [CxNetworkWriter](https://github.com/cmzmasek/cx-impl/blob/master/cx-impl/src/main/java/org/cytoscape/io/internal/cxio/CxNetworkWriter.java)
+
 
 Example in how to serialize a Cytoscape network to a CX formatted Json stream:
 
@@ -125,6 +129,5 @@ Example in how to serialize a Cytoscape network to a CX formatted Json stream:
             System.out.println( out.toString() );
         }
     }
-
 
 
