@@ -79,8 +79,53 @@ Currently, Aspects can be read like this:
 A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/Examples.java)
 
 
+
 #Cytoscape Integration
 
 See: https://github.com/cmzmasek/cx-impl
 
 The cxio Java library for CX serialization and de-serialization is being integrated into Cytoscape as a bundle named "[cx-impl](https://github.com/cmzmasek/cx-impl)".
+
+
+Example in how to serialize a Cytoscape network to a CX formatted Json stream:
+
+    import java.io.ByteArrayOutputStream;
+    import java.io.OutputStream;
+
+    import org.cytoscape.io.internal.cxio.CxNetworkWriterFactory;
+    import org.cytoscape.io.write.CyWriter;
+    import org.cytoscape.model.CyNetwork;
+    import org.cytoscape.model.CyNode;
+    import org.cytoscape.model.NetworkTestSupport;
+
+    public class Example {
+
+        public void example() throws Exception {
+            final NetworkTestSupport t = new NetworkTestSupport();
+  
+            // Creating a simple example network with two nodes and one edge:
+            final CyNetwork n = t.getNetwork();
+            final CyNode a = n.addNode();
+            final CyNode b = n.addNode();
+            n.addEdge(a, b, true);
+        
+            // Creating the CxNetworkWriterFactory:
+            final CxNetworkWriterFactory factory = new CxNetworkWriterFactory();
+
+            // Using a ByteArrayOutputStream as example output stream:
+            final OutputStream out = new ByteArrayOutputStream();
+
+            // Using CxNetworkWriterFactory to create a CxNetworkWriter : 
+            final CyWriter cx_network_writer = factory.createWriter(out, n);
+
+            // Using the CxNetworkWriter to write network "n" to "out" (TaskMonitor is not being used):
+            cx_network_write.run(null);
+
+            // Printing the resting CX Json stream to the screen:
+            System.out.println( out.toString() );
+        }
+
+    }
+
+
+
