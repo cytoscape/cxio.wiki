@@ -40,8 +40,8 @@ FragmentWriters are currently used like this:
     OutputStream out = new ByteArrayOutputStream();
     CxWriter w = CxWriter.createInstance(out);
 
-    w.addAspectFragmentWriter( EdgesFragmentWriter.createInstance() );
-    w.addAspectFragmentWriter( NodesFragmentWriter.createInstance() );
+    w.addAspectFragmentWriter(EdgesFragmentWriter.createInstance());
+    w.addAspectFragmentWriter(NodesFragmentWriter.createInstance());
     // other FragmentWriters would be added here.
 
     w.start();
