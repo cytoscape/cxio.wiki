@@ -91,7 +91,7 @@ The two import classes for using the cxio library from within cytscape are:
 * [CxNetworkWriter](https://github.com/cmzmasek/cx-impl/blob/master/cx-impl/src/main/java/org/cytoscape/io/internal/cxio/CxNetworkWriter.java)
 
 
-Example in how to serialize a Cytoscape network to a CX formatted Json stream:
+Example on how to serialize a Cytoscape network to a CX formatted Json stream:
 
     import java.io.ByteArrayOutputStream;
     import java.io.OutputStream;
