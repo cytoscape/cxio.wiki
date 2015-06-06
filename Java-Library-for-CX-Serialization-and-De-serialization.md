@@ -119,10 +119,11 @@ Example on how to serialize a Cytoscape network to a CX formatted Json stream:
             // Using a ByteArrayOutputStream as example output stream:
             final OutputStream out = new ByteArrayOutputStream();
 
-            // Using CxNetworkWriterFactory to create a CxNetworkWriter : 
+            // Using CxNetworkWriterFactory to create a CxNetworkWriter: 
             final CyWriter cx_network_writer = factory.createWriter(out, n);
 
-            // Using the CxNetworkWriter to write network "n" to "out" (TaskMonitor is not being used):
+            // Using the CxNetworkWriter to write network "n" to "out"
+            // (TaskMonitor is not being used, thus the argument to "run" is null):
             cx_network_write.run(null);
 
             // Printing the resting CX Json stream to the screen:
