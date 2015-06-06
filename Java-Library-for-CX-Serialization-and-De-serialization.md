@@ -105,9 +105,9 @@ Example on how to serialize a Cytoscape network to a CX formatted Json stream:
     public class Example {
 
         public void example() throws Exception {
-            final NetworkTestSupport t = new NetworkTestSupport();
-  
+            
             // Creating a simple example network with two nodes and one edge:
+            final NetworkTestSupport t = new NetworkTestSupport();
             final CyNetwork n = t.getNetwork();
             final CyNode a = n.addNode();
             final CyNode b = n.addNode();
@@ -130,5 +130,4 @@ Example on how to serialize a Cytoscape network to a CX formatted Json stream:
             System.out.println( out.toString() );
         }
     }
-
 
