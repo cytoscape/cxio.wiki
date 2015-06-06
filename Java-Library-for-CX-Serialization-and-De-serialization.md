@@ -91,7 +91,7 @@ The two import classes for using the cxio library from within cytscape are:
 * [CxNetworkWriter](https://github.com/cmzmasek/cx-impl/blob/master/cx-impl/src/main/java/org/cytoscape/io/internal/cxio/CxNetworkWriter.java)
 
 
-Example on how to serialize a Cytoscape network to a CX formatted Json stream:
+**Example** on how to serialize a Cytoscape network to a CX formatted Json stream:
 
     import java.io.ByteArrayOutputStream;
     import java.io.OutputStream;
@@ -131,3 +131,8 @@ Example on how to serialize a Cytoscape network to a CX formatted Json stream:
         }
     }
 
+
+### Current issues and limitations
+
+Currently, only nodes and edges are written as CX Json.
+The next iteration will give the client the ability to choose which aspects to include, and provide support for more aspects ([https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/CartesianLayoutElement.java (CartesianLayout), [https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgeAttributesElement.java](EdgeAttributes), [https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/NodeAttributesElement.java](NodeAttributes), ...)
