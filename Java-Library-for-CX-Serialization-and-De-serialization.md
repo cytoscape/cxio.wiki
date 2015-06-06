@@ -135,4 +135,4 @@ The two import classes for using the cxio library from within cytscape are:
 ### Current issues and limitations
 
 Currently, only nodes and edges are written as CX Json.
-The next iteration will give the client the ability to choose which aspects to include, and provide support for more aspects ([https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/CartesianLayoutElement.java(CartesianLayout), [https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgeAttributesElement.java](EdgeAttributes), [https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/NodeAttributesElement.java](NodeAttributes), ...)
+The next iteration will give the client the ability to choose which aspects to include, and provide support for more aspects ([CartesianLayout](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/CartesianLayoutElement.java), [NodeAttributes](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/NodeAttributesElement.java), [EdgeAttributes](https://github.com/cmzmasek/cxio/blob/master/cxio/src/cxio/EdgeAttributesElement.java), ...)
