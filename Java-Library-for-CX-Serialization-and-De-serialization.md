@@ -37,7 +37,7 @@ FragmentWriters are currently used like this:
     nodes_elements.add(new NodesElement("node2"));
 
     OutputStream out = new ByteArrayOutputStream();
-    CxWriter w = CxWriter.createInstance(out);
+    CxWriter w = CxWriter.createInstance(out,true); //use "true" to pretty-print
 
     w.addAspectFragmentWriter(EdgesFragmentWriter.createInstance());
     w.addAspectFragmentWriter(NodesFragmentWriter.createInstance());
