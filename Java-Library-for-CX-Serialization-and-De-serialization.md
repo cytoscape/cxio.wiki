@@ -29,7 +29,7 @@ Currently, the following Aspect Element implementations exist:
 
 ## Writing of Aspect Fragments to an OutputStream
 
-Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
+Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/writers/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
 
 FragmentWriters are currently used like this:
 
@@ -60,7 +60,7 @@ FragmentWriters are currently used like this:
 
 ## Reading of Aspect Fragments from an InputStream
 
-Each AspectElement has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate AspectElements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
+Each AspectElement has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate AspectElements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
 
 Currently, Aspects can be read like this:
 
@@ -83,7 +83,7 @@ Currently, Aspects can be read like this:
 
 ## A more complete example
 
-A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/Examples.java)
+A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/examples/Examples.java)
 
 
 
