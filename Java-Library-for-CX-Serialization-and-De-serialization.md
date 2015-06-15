@@ -20,11 +20,11 @@ It is important to note that an Aspect can be represented by a collection of Asp
 
 Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 Currently, the following Aspect Element implementations exist:
-* [CartesianLayoutElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/datamodels/CartesianLayoutElement.java)
-* [EdgeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/datamodels/EdgeAttributesElement.java)
-* [EdgesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/datamodels/EdgesElement.java)
-* [NodeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/datamodels/NodeAttributesElement.java)
-* [NodesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/datamodels/NodesElement.java)
+* [CartesianLayoutElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/CartesianLayoutElement.java)
+* [EdgeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/EdgeAttributesElement.java)
+* [EdgesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/EdgesElement.java)
+* [NodeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/NodeAttributesElement.java)
+* [NodesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/NodesElement.java)
 
 
 ## Writing of Aspect Fragments to an OutputStream
