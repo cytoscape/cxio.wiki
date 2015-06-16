@@ -18,18 +18,18 @@ It is important to note that an Aspect can be represented by a collection of Asp
 
 ## Representation of Aspect Elements in Java
 
-Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
+Each Aspect Element (such as a single node, edge, node attributes) is represented by its own class, implementing the [AspectElement](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/core/interfaces/AspectElement.java) interface (which currently only enforces one method: `String getAspectName()`). 
 Currently, the following Aspect Element implementations exist:
-* [CartesianLayoutElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/CartesianLayoutElement.java)
-* [EdgeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/EdgeAttributesElement.java)
-* [EdgesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/EdgesElement.java)
-* [NodeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/NodeAttributesElement.java)
-* [NodesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/datamodels/NodesElement.java)
+* [CartesianLayoutElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/datamodels/CartesianLayoutElement.java)
+* [EdgeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/datamodels/EdgeAttributesElement.java)
+* [EdgesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/datamodels/EdgesElement.java)
+* [NodeAttributesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/datamodels/NodeAttributesElement.java)
+* [NodesElement] (https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/datamodels/NodesElement.java)
 
 
 ## Writing of Aspect Fragments to an OutputStream
 
-Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/aspects/writers/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
+Each AspectElement class has its corresponding FragmentWriter class (e.g. [EdgesFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/aspects/writers/EdgesFragmentWriter.java)) implementing [AspectFragmentWriter](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/core/interfaces/AspectFragmentWriter.java) interface, which enforces a `public write(final List<AspectElement> elements) throws IOException` method. FragmentWriters write to an underlying stream-based Json writer (based on Jackson-FasterXML library). 
 
 FragmentWriters are currently used like this:
 
@@ -60,7 +60,7 @@ FragmentWriters are currently used like this:
 
 ## Reading of Aspect Fragments from an InputStream
 
-Each AspectElement has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate AspectElements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/core/interfaces/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
+Each AspectElement has a corresponding AspectFragmentReader which is responsible for converting a CX formatted stream into a list of appropriate AspectElements (a Aspect Fragment). The [AspectFragmentReader](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/core/interfaces/AspectFragmentReader.java) interface stipulates a `public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException` method. 
 
 Currently, Aspects can be read like this:
 
@@ -83,7 +83,7 @@ Currently, Aspects can be read like this:
 
 ## A more complete example
 
-A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/org/cxio/examples/Examples.java)
+A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/examples/Examples.java)
 
 
 
