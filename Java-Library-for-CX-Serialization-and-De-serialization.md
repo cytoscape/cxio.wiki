@@ -86,6 +86,10 @@ Currently, Aspects can be read like this:
 A more complete example is available [here](https://github.com/cmzmasek/cxio/blob/master/cxio/src/main/java/org/cxio/examples/Examples.java)
 
 
+## Java Doc
+
+Java doc (in progress!) is available here: http://cmzmasek.github.io/cxio/
+
 
 #Cytoscape Integration
 
