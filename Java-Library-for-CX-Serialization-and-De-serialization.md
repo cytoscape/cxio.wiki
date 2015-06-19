@@ -115,24 +115,21 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
             throw new IOException("malformed cx json in '" 
                                  + NodesElement.NODES + "'");
         }
-        final List<AspectElement> node_aspects = new ArrayList<AspectElement>();
-        String id = null;
+        final List<AspectElement> node_elements = new ArrayList<AspectElement>();
         while (t != JsonToken.END_ARRAY) {
             if (t == JsonToken.START_OBJECT) {
                 final ObjectNode x = m.readTree(jp);
-                if (x != null) {
-                    if ( x.has(NodesElement.ID) ) {
-                        id = x.get(NodesElement.ID).asText();
-                    }
+                String id = null;
+                if ((x != null) && x.has(NodesElement.ID)) {
+                    id = x.get(NodesElement.ID).asText();
                 }
                 if (Util.isEmpty(id)) {
                     throw new IOException("malformed cx json: node id missing");
                 }
-                node_aspects.add(new NodesElement(id));
+                node_elements.add(new NodesElement(id));
             }
             t = jp.nextToken();
         }
-        return node_aspects;
+        return node_elements;
     }
-
 
