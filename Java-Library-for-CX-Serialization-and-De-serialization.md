@@ -107,7 +107,8 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
     throws IOException {
         JsonToken t = jp.nextToken();
         if (t != JsonToken.START_ARRAY) {
-            throw new IOException("malformed cx json in '" + NodesElement.NODES + "'");
+            throw new IOException("malformed cx json in '"
+                                  + NodesElement.NODES + "'");
         }
         final List<AspectElement> node_elements = new ArrayList<AspectElement>();
         while (t != JsonToken.END_ARRAY) {
