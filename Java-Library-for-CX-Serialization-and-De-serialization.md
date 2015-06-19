@@ -96,3 +96,53 @@ Java doc (in progress!) is available here: http://cmzmasek.github.io/cxio/
 Code: https://github.com/cmzmasek/cx-impl
 
 Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
+
+
+## Writing a Aspect Fragment Reader
+
+### Streaming
+
+
+
+### Streaming/Tree Hybrid
+
+    @Override
+    public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException {
+        final ObjectMapper m = new ObjectMapper();
+        JsonToken t = jp.nextToken();
+        if (t != JsonToken.START_ARRAY) {
+            throw new IOException("malformed cx json in '" + NodesElement.NODES + "'");
+        }
+        final List<AspectElement> node_aspects = new ArrayList<AspectElement>();
+        String id = null;
+        while (t != JsonToken.END_ARRAY) {
+            if (t == JsonToken.START_OBJECT) {
+                final ObjectNode x = m.readTree(jp);
+                if (x != null) {
+                    if ( x.has(NodesElement.ID) ) {
+                        id = x.get(NodesElement.ID).asText();
+                    }
+                }
+                // while (jp.nextToken() != JsonToken.END_OBJECT) {
+                // final String namefield = jp.getCurrentName();
+                // jp.nextToken(); // move to value
+                // if (CxConstants.ID.equals(namefield)) {
+                // id = jp.getText().trim();
+                // }
+                // else if (_strict) {
+                // throw new
+                // IOException("malformed cx json: unrecognized field '" +
+                // namefield + "'");
+                // }
+                // }
+                if (Util.isEmpty(id)) {
+                    throw new IOException("malformed cx json: node id missing");
+                }
+                node_aspects.add(new NodesElement(id));
+            }
+            t = jp.nextToken();
+        }
+        return node_aspects;
+    }
+
+
