@@ -102,7 +102,33 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
 
 ### Streaming
 
-
+    @Override
+    public List<AspectElement> readAspectFragment(final JsonParser jp)
+    throws IOException {
+        JsonToken t = jp.nextToken();
+        if (t != JsonToken.START_ARRAY) {
+            throw new IOException("malformed cx json in '" + NodesElement.NODES + "'");
+        }
+        final List<AspectElement> node_elements = new ArrayList<AspectElement>();
+        while (t != JsonToken.END_ARRAY) {
+            if (t == JsonToken.START_OBJECT) {
+                String id = null;
+                while (jp.nextToken() != JsonToken.END_OBJECT) {
+                    final String namefield = jp.getCurrentName();
+                    jp.nextToken(); // move to value
+                    if (NodesElement.ID.equals(namefield)) {
+                        id = jp.getText().trim();
+                    }
+                }
+                if (Util.isEmpty(id)) {
+                    throw new IOException("malformed cx json: node id missing");
+                }
+                node_elements.add(new NodesElement(id));
+            }
+            t = jp.nextToken();
+        }
+        return node_elements;
+    }
 
 ### Streaming/Tree Hybrid
 
@@ -132,4 +158,3 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
         }
         return node_elements;
     }
-
