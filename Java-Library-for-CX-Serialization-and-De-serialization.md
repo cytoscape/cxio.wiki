@@ -107,7 +107,8 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
 ### Streaming/Tree Hybrid
 
     @Override
-    public List<AspectElement> readAspectFragment(final JsonParser jp) throws IOException {
+    public List<AspectElement> readAspectFragment(final JsonParser jp)
+    throws IOException {
         final ObjectMapper m = new ObjectMapper();
         JsonToken t = jp.nextToken();
         if (t != JsonToken.START_ARRAY) {
@@ -123,18 +124,6 @@ Documentation: https://github.com/cmzmasek/cx-impl/wiki/Cytoscape-Integration
                         id = x.get(NodesElement.ID).asText();
                     }
                 }
-                // while (jp.nextToken() != JsonToken.END_OBJECT) {
-                // final String namefield = jp.getCurrentName();
-                // jp.nextToken(); // move to value
-                // if (CxConstants.ID.equals(namefield)) {
-                // id = jp.getText().trim();
-                // }
-                // else if (_strict) {
-                // throw new
-                // IOException("malformed cx json: unrecognized field '" +
-                // namefield + "'");
-                // }
-                // }
                 if (Util.isEmpty(id)) {
                     throw new IOException("malformed cx json: node id missing");
                 }
