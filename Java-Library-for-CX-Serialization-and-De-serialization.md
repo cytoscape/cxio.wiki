@@ -88,7 +88,8 @@ A more complete example is available [here](https://github.com/cmzmasek/cxio/blo
 
 ## Anonymous Aspect Elements
 
-
+Class `AnonymousElement` can be used to represent aspect elements for which no specialized class exists.
+Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.github.io/jackson-databind/javadoc/2.0.0/com/fasterxml/jackson/databind/node/ObjectNode.html) from the [FasterXML/jackson project] (https://github.com/FasterXML/jackson).
 
 
 ## Java Doc
