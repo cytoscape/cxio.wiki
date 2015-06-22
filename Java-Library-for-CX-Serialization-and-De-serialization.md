@@ -64,11 +64,13 @@ Each AspectElement has a corresponding AspectFragmentReader which is responsible
 
 Currently, Aspects can be read like this:
 
-    Set<AspectFragmentReader> readers = AspectFragmentReaderManager.createInstance().getAvailableAspectFragmentReaders();
-
-    CxReader r = CxReader.createInstance(out.toString(), readers);
+    CxReader r = CxReader.createInstance(out.toString());
     // Using the "out" OutputStream from the example above as input,
     // but input could be a URL, String, File, or InputStream. 
+
+    // Adding of AspectFragmentReaders:
+    p.addAspectFragmentReader(EdgesFragmentReader.createInstance());
+    p.addAspectFragmentReader(NodesFragmentReader.createInstance());
 
     while (r.hasNext()) {
         List<AspectElement> elements = r.getNext();
@@ -90,6 +92,27 @@ A more complete example is available [here](https://github.com/cmzmasek/cxio/blo
 
 Class `AnonymousElement` can be used to represent aspect elements for which no specialized AspectElement class exists.
 Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.github.io/jackson-databind/javadoc/2.0.0/com/fasterxml/jackson/databind/node/ObjectNode.html) from the [FasterXML/jackson project] (https://github.com/FasterXML/jackson).
+
+### Reading of Anonymous Aspect Elements
+
+    // By setting the second argument to true, this reader will return
+    // anonymous aspect elements:
+    CxReader r = CxReader.createInstance(out.toString(), true);
+   
+    // Adding of AspectFragmentReaders:
+    p.addAspectFragmentReader(EdgesFragmentReader.createInstance());
+    p.addAspectFragmentReader(NodesFragmentReader.createInstance());
+
+    while (r.hasNext()) {
+        List<AspectElement> elements = r.getNext();
+        if (!elements.isEmpty()) {
+            String aspect_name = elements.get(0).getAspectName();
+            // Do something with "elements":
+            for (AspectElement element : elements) {
+                System.out.println(element.toString());
+            }
+        }
+    }
 
 
 ## Java Doc
