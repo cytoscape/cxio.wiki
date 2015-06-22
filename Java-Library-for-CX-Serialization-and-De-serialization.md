@@ -95,6 +95,8 @@ Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.g
 
 ### Reading of Anonymous Aspect Elements
 
+Same as for specialized aspect elements, anonymous aspect elements are read in with a CxReader.  
+
     // By setting the second argument to true, this reader will return
     // anonymous aspect elements:
     CxReader r = CxReader.createInstance(out.toString(), true);
