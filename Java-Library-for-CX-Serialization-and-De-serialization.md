@@ -93,18 +93,36 @@ A more complete example is available [here](https://github.com/cmzmasek/cxio/blo
 Class `AnonymousElement` can be used to represent aspect elements for which no specialized AspectElement class exists.
 Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.github.io/jackson-databind/javadoc/2.0.0/com/fasterxml/jackson/databind/node/ObjectNode.html) from the [FasterXML/jackson project] (https://github.com/FasterXML/jackson).
 
+### Writing of Anonymous Aspect Elements
+
+    ObjectMapper m = new ObjectMapper();
+    ObjectNode anonymous = m.createObjectNode();
+    anonymous.put("one", "1");
+    anonymous.put("two", "2");
+  
+    AnonymousElement anonymous_element = new AnonymousElement("anonymous", anonymous);
+
+    OutputStream out = new ByteArrayOutputStream();
+
+    CxWriter w = CxWriter.createInstance(out, true);
+
+    w.start();
+    w.writeAnonymousAspectElement(anonymous_element);
+    w.end();
+
+    String cx_json_str = out.toString();
+    
+    System.out.println(cx_json_str);
+
+
 ### Reading of Anonymous Aspect Elements
 
 Same as for specialized aspect elements, anonymous aspect elements are read in with a CxReader.  
 
     // By setting the second argument to true, this reader will return
     // anonymous aspect elements:
-    CxReader r = CxReader.createInstance(out.toString(), true);
+    CxReader r = CxReader.createInstance(cx_json_str, true);
    
-    // Adding of AspectFragmentReaders:
-    p.addAspectFragmentReader(EdgesFragmentReader.createInstance());
-    p.addAspectFragmentReader(NodesFragmentReader.createInstance());
-
     while (r.hasNext()) {
         List<AspectElement> elements = r.getNext();
         if (!elements.isEmpty()) {
@@ -115,6 +133,7 @@ Same as for specialized aspect elements, anonymous aspect elements are read in w
             }
         }
     }
+
 
 
 ## Java Doc
