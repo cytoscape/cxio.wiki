@@ -100,7 +100,8 @@ Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.g
     anonymous.put("one", "1");
     anonymous.put("two", "2");
   
-    AnonymousElement anonymous_element = new AnonymousElement("anonymous", anonymous);
+    AnonymousElement anonymous_element = new AnonymousElement("anonymous",
+                                                              anonymous);
 
     OutputStream out = new ByteArrayOutputStream();
 
