@@ -95,16 +95,19 @@ Essentially, `AnonymousElement` is a wrapper for [ObjectNode](http://fasterxml.g
 
 ### Writing of Anonymous Aspect Elements
 
+    // Creating a simple ObjectNode as an example:
     ObjectMapper m = new ObjectMapper();
     ObjectNode anonymous = m.createObjectNode();
     anonymous.put("one", "1");
     anonymous.put("two", "2");
   
+    // Creating an AnonymousElement:
     AnonymousElement anonymous_element = new AnonymousElement("anonymous",
                                                               anonymous);
 
+    // Writing AnonymousElement "anonymous_element" to a OutputStream
+    // (using default pretty-printing):
     OutputStream out = new ByteArrayOutputStream();
-
     CxWriter w = CxWriter.createInstance(out, true);
 
     w.start();
