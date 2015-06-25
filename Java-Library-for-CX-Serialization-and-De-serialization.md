@@ -64,13 +64,13 @@ Each AspectElement has a corresponding AspectFragmentReader which is responsible
 
 Currently, Aspects can be read like this:
 
-    CxReader r = CxReader.createInstance(out.toString());
+    Set<AspectFragmentReader> readers = new HashSet<>();
+    readers.add(EdgesFragmentReader.createInstance());
+    readers.add(NodesFragmentReader.createInstance());
+
+    CxReader r = CxReader.createInstance(out.toString(),readers);
     // Using the "out" OutputStream from the example above as input,
     // but input could be a URL, String, File, or InputStream. 
-
-    // Adding of AspectFragmentReaders:
-    p.addAspectFragmentReader(EdgesFragmentReader.createInstance());
-    p.addAspectFragmentReader(NodesFragmentReader.createInstance());
 
     while (r.hasNext()) {
         List<AspectElement> elements = r.getNext();
