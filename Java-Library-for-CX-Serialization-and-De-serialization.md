@@ -179,7 +179,8 @@ This uses the Edges element as example.
         }
 
         @Override
-        void writeElement(final AspectElement element, final JsonWriter w) throws IOException {
+        protected void writeElement(final AspectElement element,
+                                    final JsonWriter w) throws IOException {
             final EdgesElement e = (EdgesElement) element;
             w.writeStartObject();
             final String edge_id = e.getId();
